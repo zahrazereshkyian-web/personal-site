@@ -4672,7 +4672,7 @@ if(cform){
     var btnHTML=btn?btn.innerHTML:'';
     if(btn){btn.disabled=true;btn.textContent=cmsg('wait')}
     if(typeof fetch==='undefined'){mailFallback();return}
-    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,message:m})})
+    fetch('https://zz-contact.mohrazereshgian.workers.dev/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,message:m})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
       .then(function(res){
         if(btn){btn.disabled=false;btn.innerHTML=btnHTML}
