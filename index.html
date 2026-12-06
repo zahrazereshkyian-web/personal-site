@@ -487,8 +487,9 @@
       gap: 8px;
       transform: translateY(100%);
       transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
     }
-    #mobile-menu.open { transform: translateY(0); }
+    #mobile-menu.open { transform: translateY(0); pointer-events: auto; }
     #mobile-menu a {
       font-size: 18px; color: rgba(255,255,255,0.6); text-decoration: none;
       padding: 12px 48px; border-radius: 16px;
@@ -4032,7 +4033,7 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transpar
       <div class="pf-group-label" data-i18n="pf.group.photo">عکاسی</div>
       <div class="portfolio-gallery" id="portfolioGalleryPhotos">
           <div class="portfolio-card active">
-            <img src="assets/p1.jpg" alt="بازی در آب" loading="lazy" decoding="async">
+            <picture><source media="(max-width:1024px)" srcset="assets/p1-1200.jpg"><img src="assets/p1.jpg" data-sm="assets/p1-1200.jpg" alt="بازی در آب" loading="lazy" decoding="async"></picture>
             <div class="portfolio-card-overlay"></div>
             <div class="portfolio-card-caption">
               <span class="project-cat" data-i18n="pf.4.c">عکاسی پرتره · نور طبیعی</span>
@@ -4041,7 +4042,7 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transpar
             </div>
           </div>
           <div class="portfolio-card">
-            <img src="assets/p2.jpg" alt="پرتره‌ی غروب" loading="lazy" decoding="async">
+            <picture><source media="(max-width:1024px)" srcset="assets/p2-1200.jpg"><img src="assets/p2.jpg" data-sm="assets/p2-1200.jpg" alt="پرتره‌ی غروب" loading="lazy" decoding="async"></picture>
             <div class="portfolio-card-overlay"></div>
             <div class="portfolio-card-caption">
               <span class="project-cat" data-i18n="pf.5.c">پرتره</span>
@@ -4050,7 +4051,7 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transpar
             </div>
           </div>
           <div class="portfolio-card">
-            <img src="assets/p3.jpg" alt="گردنبند زمرد" loading="lazy" decoding="async">
+            <picture><source media="(max-width:1024px)" srcset="assets/p3-1200.jpg"><img src="assets/p3.jpg" data-sm="assets/p3-1200.jpg" alt="گردنبند زمرد" loading="lazy" decoding="async"></picture>
             <div class="portfolio-card-overlay"></div>
             <div class="portfolio-card-caption">
               <span class="project-cat" data-i18n="pf.6.c">عکاسی محصول</span>
@@ -4059,7 +4060,7 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transpar
             </div>
           </div>
           <div class="portfolio-card">
-            <img src="assets/p4.jpg" alt="نور قرمز" loading="lazy" decoding="async">
+            <picture><source media="(max-width:1024px)" srcset="assets/p4-1200.jpg"><img src="assets/p4.jpg" data-sm="assets/p4-1200.jpg" alt="نور قرمز" loading="lazy" decoding="async"></picture>
             <div class="portfolio-card-overlay"></div>
             <div class="portfolio-card-caption">
               <span class="project-cat" data-i18n="pf.7.c">پرتره</span>
@@ -4068,7 +4069,7 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transpar
             </div>
           </div>
           <div class="portfolio-card">
-            <img src="assets/p5.jpg" alt="حلقه‌ی نور" loading="lazy" decoding="async">
+            <picture><source media="(max-width:1024px)" srcset="assets/p5-1200.jpg"><img src="assets/p5.jpg" data-sm="assets/p5-1200.jpg" alt="حلقه‌ی نور" loading="lazy" decoding="async"></picture>
             <div class="portfolio-card-overlay"></div>
             <div class="portfolio-card-caption">
               <span class="project-cat" data-i18n="pf.8.c">پرتره</span>
@@ -4077,7 +4078,7 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.02) 1px,transpar
             </div>
           </div>
           <div class="portfolio-card">
-            <img src="assets/p6.jpg" alt="زیورآلات طلا" loading="lazy" decoding="async">
+            <picture><source media="(max-width:1024px)" srcset="assets/p6-1200.jpg"><img src="assets/p6.jpg" data-sm="assets/p6-1200.jpg" alt="زیورآلات طلا" loading="lazy" decoding="async"></picture>
             <div class="portfolio-card-overlay"></div>
             <div class="portfolio-card-caption">
               <span class="project-cat" data-i18n="pf.12.c">عکاسی محصول</span>
@@ -4462,9 +4463,10 @@ setInterval(function(){
 var slides=$$('.hero-slide');
 if(slides.length){
   var pimgs=$$('.portfolio-card img');
+  var isMob=matchMedia('(max-width:1024px)').matches;
   slides.forEach(function(s,i){
     var im=pimgs[i%pimgs.length];
-    if(im&&im.src)s.style.backgroundImage='url("'+im.src+'")';
+    if(im&&im.src){var u=im.src;if(isMob){var sm=im.getAttribute('data-sm');if(sm)u=sm;}s.style.backgroundImage='url("'+u+'")';}
   });
   var cur=0;
   setInterval(function(){
@@ -4711,14 +4713,22 @@ themeToggles.forEach(function(btn){
 /* global logo spotlight: faint logo pattern lights up around cursor/finger (Naghsh style) */
 var logoSpot=document.getElementById('logo-spotlight');
 if(logoSpot){
-  function spotSet(x,y){document.body.style.setProperty('--spot-x',x+'px');document.body.style.setProperty('--spot-y',y+'px');}
+  var spotX=-999,spotY=-999,spotRaf=false;
+  function applySpot(){
+    spotRaf=false;
+    document.body.style.setProperty('--spot-x',spotX+'px');
+    document.body.style.setProperty('--spot-y',spotY+'px');
+    var tg=document.getElementById('touch-glow');
+    if(tg)tg.style.transform='translate('+spotX+'px,'+spotY+'px) translate(-50%,-50%)';
+  }
+  function spotSet(x,y){spotX=x;spotY=y;if(!spotRaf){spotRaf=true;requestAnimationFrame(applySpot);}}
   if(matchMedia('(pointer:fine)').matches){
     document.addEventListener('mousemove',function(e){spotSet(e.clientX,e.clientY)},{passive:true});
   }else{
     var tg=document.createElement('div');tg.id='touch-glow';document.body.insertBefore(tg,document.body.firstChild);
-    function tgMove(x,y){tg.style.left=x+'px';tg.style.top=y+'px';tg.classList.add('on');}
-    document.addEventListener('touchstart',function(e){if(e.touches.length){var t=e.touches[0];spotSet(t.clientX,t.clientY);tgMove(t.clientX,t.clientY)}},{passive:true});
-    document.addEventListener('touchmove',function(e){if(e.touches.length){var t=e.touches[0];spotSet(t.clientX,t.clientY);tgMove(t.clientX,t.clientY)}},{passive:true});
+    tg.style.transform='translate(-999px,-999px) translate(-50%,-50%)';
+    document.addEventListener('touchstart',function(e){if(e.touches.length){var t=e.touches[0];spotSet(t.clientX,t.clientY);tg.classList.add('on')}},{passive:true});
+    document.addEventListener('touchmove',function(e){if(e.touches.length){var t=e.touches[0];spotSet(t.clientX,t.clientY);tg.classList.add('on')}},{passive:true});
     document.addEventListener('touchend',function(){setTimeout(function(){tg.classList.remove('on')},900)},{passive:true});
   }
 }
