@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mohrazereshgian.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://mohrazereshgian.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://mohrazereshgian.com/tarahi-site-sherkati.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/tarahi-site-forooshgahi.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/web-application.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/seo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/panel-modiriati.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/akasi-portrait.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/akasi-mahsool.html</loc><priority>0.8</priority></url>
+  <url><loc>https://mohrazereshgian.com/edit-retouch-aks.html</loc><priority>0.8</priority></url>
 </urlset>
